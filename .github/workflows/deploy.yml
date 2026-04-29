@@ -30,12 +30,12 @@ jobs:
 
       - name: Build
         env:
-          # Site is served at https://suchith.space/algo/
-          VITE_BASE_PATH: /algo/
+          # Site is served from the root of algo.suchith.space
+          VITE_BASE_PATH: /
         run: npm run build
 
       - name: Add CNAME for custom domain
-        run: echo 'suchith.space' > dist/CNAME
+        run: echo 'algo.suchith.space' > dist/CNAME
 
       - uses: actions/configure-pages@v5
 

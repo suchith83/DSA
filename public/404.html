@@ -4,18 +4,15 @@
     <meta charset="utf-8" />
     <title>Redirecting…</title>
     <script>
-      // GitHub Pages SPA fallback. When a deep-link like /algo/learn/...
-      // 404s, redirect to /algo/?p=/learn/... so the SPA can replay the URL.
-      // BASE is replaced at build time by Vite below via the script in index.html.
+      // GitHub Pages SPA fallback. When a deep-link like /learn/...
+      // 404s, redirect to /?p=/learn/... so the SPA can replay the URL.
+      // Site serves from the root of algo.suchith.space (no path prefix).
       (function () {
-        var basePrefix = '/algo'; // hard-coded to match VITE_BASE_PATH in the workflow
         var loc = window.location;
-        var path = loc.pathname.indexOf(basePrefix) === 0
-          ? loc.pathname.slice(basePrefix.length)
-          : loc.pathname;
+        var path = loc.pathname;
         var search = loc.search ? '&q=' + encodeURIComponent(loc.search.slice(1)) : '';
         loc.replace(
-          loc.protocol + '//' + loc.host + basePrefix + '/?p=' +
+          loc.protocol + '//' + loc.host + '/?p=' +
           encodeURIComponent(path) + search + loc.hash
         );
       })();
