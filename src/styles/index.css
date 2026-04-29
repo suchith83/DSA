@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    font-feature-settings: 'cv11', 'ss01', 'ss03';
+  }
+  :root {
+    color-scheme: light dark;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  html:not(.dark) {
+    color-scheme: light;
+  }
+  html:not(.dark) body {
+    background: #ffffff;
+    color: #1f2328;
+  }
+}
+
+@layer components {
+  .prose-lesson {
+    @apply text-fg leading-7;
+  }
+  .prose-lesson h1 {
+    @apply text-3xl font-bold mt-2 mb-6 text-fg;
+  }
+  .prose-lesson h2 {
+    @apply text-2xl font-semibold mt-10 mb-4 text-fg scroll-mt-24;
+  }
+  .prose-lesson h3 {
+    @apply text-xl font-semibold mt-8 mb-3 text-fg scroll-mt-24;
+  }
+  .prose-lesson p {
+    @apply my-4;
+  }
+  .prose-lesson a {
+    @apply text-accent underline underline-offset-2 hover:text-accent-muted;
+  }
+  .prose-lesson ul {
+    @apply list-disc pl-6 my-4 space-y-1;
+  }
+  .prose-lesson ol {
+    @apply list-decimal pl-6 my-4 space-y-1;
+  }
+  .prose-lesson li > p {
+    @apply my-1;
+  }
+  .prose-lesson blockquote {
+    @apply border-l-4 border-accent/40 pl-4 my-4 italic text-fg-muted;
+  }
+  .prose-lesson code:not(pre code) {
+    @apply font-mono text-[0.9em] bg-bg-subtle px-1.5 py-0.5 rounded text-accent;
+  }
+  .prose-lesson hr {
+    @apply my-8 border-border;
+  }
+  .prose-lesson strong {
+    @apply text-fg font-semibold;
+  }
+  .prose-lesson table {
+    @apply my-6 w-full border-collapse text-sm;
+  }
+  .prose-lesson th,
+  .prose-lesson td {
+    @apply border border-border px-3 py-2 text-left;
+  }
+  .prose-lesson th {
+    @apply bg-bg-subtle font-semibold;
+  }
+
+  /* Light mode overrides */
+  html:not(.dark) .prose-lesson {
+    color: #1f2328;
+  }
+  html:not(.dark) .prose-lesson h1,
+  html:not(.dark) .prose-lesson h2,
+  html:not(.dark) .prose-lesson h3,
+  html:not(.dark) .prose-lesson strong {
+    color: #1f2328;
+  }
+  html:not(.dark) .prose-lesson code:not(pre code) {
+    background: #f3f4f6;
+    color: #0969da;
+  }
+  html:not(.dark) .prose-lesson th {
+    background: #f6f8fa;
+  }
+  html:not(.dark) .prose-lesson th,
+  html:not(.dark) .prose-lesson td {
+    border-color: #d0d7de;
+  }
+  html:not(.dark) .prose-lesson blockquote {
+    color: #57606a;
+  }
+}
+
+/* Custom scrollbar for sidebars */
+.thin-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(110, 118, 129, 0.3);
+  border-radius: 4px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 118, 129, 0.5);
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Shiki code block container */
+.shiki-block pre {
+  @apply m-0 p-4 overflow-x-auto bg-bg-subtle text-sm rounded-b-md;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, monospace;
+}
+html:not(.dark) .shiki-block pre {
+  background: #f6f8fa !important;
+}
+.shiki-block pre code {
+  @apply font-mono;
+}

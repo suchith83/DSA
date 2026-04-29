@@ -1,0 +1,160 @@
+---
+title: Your first data structure — the array
+slug: foundations/05-the-array
+chapter: foundations
+order: 5
+---
+
+# Your first data structure — the array
+
+The array is the most important data structure to *truly* understand, because every other structure builds on memory the same way the array does.
+
+You probably already think you know arrays. Let's go deeper than `nums = [1, 2, 3]`.
+
+## What an array actually is
+
+An array is a **contiguous block of memory** holding values of the same size, accessed by an integer index.
+
+The key word is **contiguous** — back-to-back, no gaps.
+
+Picture a row of mailboxes, all the same size, in order:
+
+<ArrayViz initial={[7, 3, 9, 2]} />
+
+Click the controls. Try inserting at index 0. Watch what happens to the cells already there.
+
+That "shifting" you see isn't a graphic trick. It's *physically what has to happen in memory*. To put a new value at position 0, every existing value has to slide one slot to the right, because the array's promise — *index `i` lives at memory address `start + i × size`* — can't break.
+
+## Why this layout makes some operations fast and some slow
+
+Because the layout is "values of equal size, back-to-back," the CPU can compute the address of any index with one multiplication and one addition. That's why **`array[i]` is O(1)** — the time doesn't depend on `i` or on the size of the array.
+
+But that same layout is exactly what makes insertion in the middle slow:
+
+- Insert at the end → no one has to move. **O(1)** (amortized, more on that below).
+- Insert at index 0 → everyone shifts right. **O(n)**.
+- Delete from the middle → everyone after the gap shifts left. **O(n)**.
+
+This is the trade-off you accept the moment you choose an array. It's not bad — it's a *choice*. We pick arrays exactly when we want fast random access and we don't insert/delete in the middle often.
+
+## In code
+
+Most languages give you two flavors:
+
+- A **fixed-size array** — you declare the length up front; can't grow.
+- A **dynamic array** — automatically grows when you append. Python's `list`, Java's `ArrayList`, JS's `Array`.
+
+How dynamic arrays "grow": when they run out of space, they allocate a new (larger, usually 2×) block, copy everything over, and free the old one. That copy is O(n), but it happens rarely enough that the *average* append cost works out to O(1). That's what "amortized O(1)" means.
+
+<CodeBlock
+  python={`# Python lists are dynamic arrays under the hood.
+nums = [7, 3, 9, 2]
+
+# O(1): direct access
+print(nums[2])           # 9
+
+# O(1) amortized: append at end
+nums.append(5)           # [7, 3, 9, 2, 5]
+
+# O(n): insert at the front — everyone shifts
+nums.insert(0, 100)      # [100, 7, 3, 9, 2, 5]
+
+# O(n): delete from the middle
+del nums[2]              # [100, 7, 9, 2, 5]
+
+# O(n): linear search
+def index_of(arr, target):
+    for i, x in enumerate(arr):
+        if x == target:
+            return i
+    return -1
+
+print(index_of(nums, 9)) # 2
+`}
+  java={`// Java's ArrayList is the dynamic array.
+import java.util.ArrayList;
+import java.util.List;
+
+List<Integer> nums = new ArrayList<>(List.of(7, 3, 9, 2));
+
+// O(1): direct access
+System.out.println(nums.get(2));     // 9
+
+// O(1) amortized: append at end
+nums.add(5);                         // [7, 3, 9, 2, 5]
+
+// O(n): insert at the front — everyone shifts
+nums.add(0, 100);                    // [100, 7, 3, 9, 2, 5]
+
+// O(n): delete from the middle
+nums.remove(2);                      // [100, 7, 9, 2, 5]
+
+// O(n): linear search
+static int indexOf(List<Integer> arr, int target) {
+    for (int i = 0; i < arr.size(); i++) {
+        if (arr.get(i) == target) return i;
+    }
+    return -1;
+}
+
+System.out.println(indexOf(nums, 9)); // 2
+`}
+/>
+
+Notice the toggle at the top of the code block — flip between Python and Java. Your choice persists across every block in the course.
+
+## Try it yourself
+
+Below is a runnable Python sandbox. Click **Run** — the first run downloads Python (≈6MB) and then it's cached. Hit **Edit** to change the code.
+
+<RunnablePython
+  python={`def reverse_in_place(arr):
+    """Reverse an array without allocating a new one. O(n) time, O(1) extra space."""
+    i, j = 0, len(arr) - 1
+    while i < j:
+        arr[i], arr[j] = arr[j], arr[i]   # two-pointer swap
+        i += 1
+        j -= 1
+    return arr
+
+print(reverse_in_place([1, 2, 3, 4, 5]))
+print(reverse_in_place(["a", "b", "c", "d"]))
+`}
+  java={`import java.util.Arrays;
+
+public class Reverse {
+    static void reverseInPlace(int[] arr) {
+        int i = 0, j = arr.length - 1;
+        while (i < j) {
+            int tmp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = tmp;
+            i++;
+            j--;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {1, 2, 3, 4, 5};
+        reverseInPlace(a);
+        System.out.println(Arrays.toString(a));
+    }
+}
+`}
+/>
+
+That **two-pointer swap** is one of the most useful patterns you'll see in this course. Remember it.
+
+## The mental model to walk away with
+
+When you reach for an array, you're reaching for:
+
+- **Fast indexed access** (constant-time `array[i]`)
+- **Cheap iteration** (CPU walks contiguous memory, very cache-friendly)
+- A trade: **slow insert/delete in the middle**
+
+If those trade-offs don't fit your problem, you reach for something else — and over the next few chapters we'll meet those alternatives one by one.
+
+<Callout kind="tip" title="What's next">
+  Next chapter: array problems. Two Sum, the sliding window, and prefix sums — three patterns that solve a huge percentage of array-based questions.
+</Callout>

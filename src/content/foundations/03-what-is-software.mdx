@@ -1,0 +1,76 @@
+---
+title: What is software
+slug: foundations/03-what-is-software
+chapter: foundations
+order: 3
+---
+
+# What is software
+
+You've written code. You've run code. But what *is* software, exactly, and what's actually happening when you double-click an app or type `python script.py`?
+
+## A program is a recipe; a process is the cooking
+
+Two words that look similar but mean different things:
+
+- A **program** is a file on disk. Instructions, sitting still. Like a recipe in a cookbook.
+- A **process** is a program *currently running*. Loaded into memory, executing. Like the cooking actually happening in the kitchen.
+
+When you double-click Chrome, the OS:
+
+1. Reads the Chrome **program** off disk
+2. Allocates some memory for it
+3. Loads the instructions into that memory
+4. Tells the CPU "start running here"
+5. Now there's a Chrome **process**
+
+Close Chrome → the process ends, the memory is freed, the program file on disk is unchanged. Open Chrome twice → two processes, one program.
+
+## Software comes in layers
+
+Modern software is stacked. A simplified view, top to bottom:
+
+```text
+┌─────────────────────────────────────┐
+│  Your app (the React DSA site!)     │  ← What you write
+├─────────────────────────────────────┤
+│  Libraries you imported (React, …)  │
+├─────────────────────────────────────┤
+│  Runtime (Node, JVM, CPython, …)    │
+├─────────────────────────────────────┤
+│  Operating System (macOS, Linux)    │  ← Manages the hardware
+├─────────────────────────────────────┤
+│  Kernel + drivers                   │
+├─────────────────────────────────────┤
+│  CPU + RAM + disk + network         │  ← Physical
+└─────────────────────────────────────┘
+```
+
+Each layer hides the messy details of the layer below. You write `fetch("/api/users")` and don't think about TCP packets, ethernet frames, electrical signals down a wire. That's the whole point — abstractions let you focus on the problem you're actually solving.
+
+## The OS is a referee
+
+Why do you even need an operating system? Couldn't your program just talk to the hardware directly?
+
+In a single-program world, sure. But your laptop is running maybe 200 processes right now: Chrome, Spotify, Slack, the menu bar clock, system updaters. They all want CPU time, memory, network, screen pixels.
+
+The **operating system** is the referee. It:
+
+- Decides which process gets the CPU and for how long (the **scheduler**)
+- Hands out memory and prevents one process from reading another's
+- Owns the hardware (you don't write to disk; you ask the OS to)
+- Provides services every program needs: files, sockets, timers
+
+When your program "calls a function" like `print()`, eventually that function calls into the OS (a **system call**), which then talks to the hardware. You never touch the metal directly.
+
+## Where DSA fits in this picture
+
+Data structures and algorithms live in the **top layer** — your application code. They don't change the OS or the hardware. They just decide:
+
+> Given a problem, what's the smartest way to arrange data and steps so the layers below can do less work?
+
+That's it. That's the whole game.
+
+A bad algorithm makes the CPU do a billion useless steps. A good algorithm does a thousand. Same hardware, same OS, same language — *thousand times faster*. That's the leverage you get when you know this stuff.
+
+Next: let's actually motivate *why* it matters before we touch any code.

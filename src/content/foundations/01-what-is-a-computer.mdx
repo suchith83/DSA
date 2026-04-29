@@ -1,0 +1,62 @@
+---
+title: What is a computer, really?
+slug: foundations/01-what-is-a-computer
+chapter: foundations
+order: 1
+---
+
+# What is a computer, really?
+
+Before we talk about data structures, let's slow down and talk about the machine that runs them. You use computers every day, but a quick recap will make a lot of "why is this slow / why is this fast" questions click later.
+
+## A computer is a box that does three things
+
+At its core, every computer — your laptop, your phone, the server running this website — does three things:
+
+1. **Compute** — runs instructions on numbers (the **CPU**).
+2. **Remember** — stores those numbers somewhere it can read and write (**memory** and **storage**).
+3. **Talk** — moves data in and out (**I/O**: keyboard, screen, network, disk).
+
+That's it. Everything you'll see — Instagram, video games, ChatGPT — is built on top of these three things.
+
+## The CPU: dumb but very fast
+
+The CPU is the part doing the actual work. But the work it does is shockingly simple. It can:
+
+- Read a number from memory
+- Add, subtract, multiply, compare two numbers
+- Write a number back to memory
+- Jump to a different instruction based on a comparison
+
+That's roughly the whole vocabulary. A modern CPU does *billions* of these tiny steps per second. Speed is its only superpower — it's not "smart."
+
+<Callout kind="note" title="Why this matters for DSA">
+  When we say one algorithm is "faster" than another, we almost always mean **it does fewer of these tiny steps**. That's the unit of cost. Not seconds, not milliseconds — *steps*.
+</Callout>
+
+## Memory vs storage — they're not the same
+
+Two words people use interchangeably but shouldn't:
+
+- **Memory (RAM)** — fast, *small*, *forgets when power goes off*. This is where your running program lives.
+- **Storage (disk / SSD)** — slow, *big*, *remembers when power goes off*. Files, photos, your installed apps.
+
+The numbers matter:
+
+| Where | Size (typical laptop) | Time to read 1 byte |
+|---|---|---|
+| CPU register | a few hundred bytes | ~0.3 nanoseconds |
+| CPU cache | a few MB | ~1–10 ns |
+| RAM | 8–32 GB | ~100 ns |
+| SSD | 512 GB – 2 TB | ~100,000 ns (100 μs) |
+| Network | the internet | ~10,000,000 ns (10 ms) |
+
+Read those rows again. The SSD is **a thousand times slower** than RAM. The network is a hundred times slower than that. When your program "feels slow," 99% of the time it's because someone is touching disk or network where they could have stayed in memory.
+
+## Why we care about this in DSA
+
+Every data structure you'll learn — array, linked list, hash map, tree — is really a **shape we give to memory**. Some shapes are easy for the CPU to walk through fast. Some shapes scatter data around, forcing the CPU to wait.
+
+Picking the right data structure is, ultimately, picking a memory layout that matches what you want to do.
+
+That's why we start with the machine. The next few lessons zoom out — software, programming history, *why* DSA matters as a thinking tool — and then we get our hands on the first real data structure: the **array**.

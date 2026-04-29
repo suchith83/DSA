@@ -1,0 +1,70 @@
+---
+title: How programming started
+slug: foundations/02-how-programming-started
+chapter: foundations
+order: 2
+---
+
+# How programming started
+
+You and I write `for` loops and `if` statements without thinking. But the path from a CPU that only knows numbers to a language where you can write `users.filter(u => u.active)` took about 70 years. Knowing the rough shape of that journey makes the rest of programming feel less magical.
+
+## Step 1: Machine code (the only thing CPUs actually understand)
+
+A CPU reads instructions as **numbers**. Literally. A real x86 instruction to add two registers might look like this in memory:
+
+```text
+01 D8
+```
+
+That's two bytes. The CPU reads them, decodes "add register B into register A," does it, moves to the next two bytes. This is **machine code** — the only language the hardware understands.
+
+Writing programs as raw numbers is, as you'd expect, miserable.
+
+## Step 2: Assembly (machine code with names)
+
+Someone — Kathleen Booth, in the 1940s — said: "What if instead of writing `01 D8`, we just wrote `add ax, bx`?" Same instruction, but a human can read it.
+
+```text
+mov ax, 5      ; put 5 into register ax
+mov bx, 3      ; put 3 into register bx
+add ax, bx     ; ax = ax + bx
+```
+
+A small program called an **assembler** translates the words back into the bytes the CPU needs. This was huge. You could read your own code, fix bugs, share programs.
+
+But assembly is still tied to one specific CPU. Code written for an Intel chip won't run on an ARM chip. And you still have to think at the level of registers and memory addresses.
+
+## Step 3: High-level languages (1950s onward)
+
+The next leap: write code in something close to math or English, and let a **compiler** translate it to machine code for whichever CPU you want.
+
+Some milestones:
+
+- **1957 — Fortran.** First widely used compiled language. Scientists could write `Y = X * 2` instead of register-juggling.
+- **1958 — Lisp.** Introduced ideas like garbage collection and treating code as data. Old, but its ideas show up everywhere modern.
+- **1972 — C.** Designed to write Unix. Still everywhere — your OS, your browser, your favorite database is probably written in C or its descendants.
+- **1991 — Python.** "Code that reads like English." Removed punctuation noise.
+- **1995 — Java, JavaScript.** Java promised "write once, run anywhere" via a virtual machine. JavaScript was 10 days of work that took over the web.
+
+## Why so many languages?
+
+A reasonable question: if the CPU only speaks one language, why do we have hundreds?
+
+Because each language is a **set of trade-offs** about what's easy and what's hard:
+
+- C lets you control every byte. Trade-off: it lets you crash everything if you mess up.
+- Python lets you ignore types and memory. Trade-off: it's slower than C.
+- Rust gives you C's speed with memory safety. Trade-off: you fight the compiler.
+- JavaScript runs in every browser. Trade-off: it has *opinions* about types.
+
+There is no "best language." There are languages that fit a job.
+
+## What this means for you
+
+Two things to take away:
+
+1. **Your code is just a fancy way to generate machine instructions.** When something is "slow," it's because the resulting instructions touch slow things (disk, network, lots of memory). Knowing this keeps you grounded.
+2. **The DSA we'll learn is language-independent.** A "linked list" is the same idea in C, Python, Java, or Go. The syntax differs; the *thinking* is the same. That's why we'll show Python and Java side-by-side throughout this course.
+
+Next: what is "software," really? And why does code need an *operating system* to run at all?

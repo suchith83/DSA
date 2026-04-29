@@ -1,0 +1,66 @@
+---
+title: Why data structures and algorithms matter
+slug: foundations/04-why-dsa-matters
+chapter: foundations
+order: 4
+---
+
+# Why data structures and algorithms matter
+
+Pop quiz: you have a list of one million users, and given a user's email, you need to look up their profile. How long should that take?
+
+If you wrote a `for` loop that goes through all million users until it finds the email — average case half a million comparisons, worst case a million.
+
+If you used a **hash map** instead — about *one* lookup, no matter how many users.
+
+That's not a 2× difference. That's a 500,000× difference. Same data, same computer, same language. The shape of the data changed everything.
+
+This is what DSA gives you: it's not a school subject, it's a **leverage tool**.
+
+## DSA = how you think about problems
+
+Strip away the syntax and DSA is about asking two questions:
+
+1. **What shape should I put my data in?** (data structure)
+2. **What sequence of steps gets me from input to answer?** (algorithm)
+
+Every problem you'll ever code — from a leetcode puzzle to a billion-dollar product — is some combination of those two questions.
+
+Think about apps you use every day:
+
+- **Google Maps** — "shortest path in a graph" (Dijkstra's algorithm). Without it, no turn-by-turn directions.
+- **Autocomplete** — "given a prefix, find all matching words fast" (a structure called a **trie**). Without it, search bars feel laggy.
+- **Spotify recommendations** — "find users similar to me" (nearest-neighbor search in high-dimensional space).
+- **Git** — your entire commit history is a **directed acyclic graph** (DAG) with content-addressed nodes. The whole tool is one big data structure.
+- **The contacts app on your phone** — sorted list + binary search, so scrolling A→Z works in milliseconds even with 5,000 contacts.
+- **Undo / redo** — a **stack**. Two stacks, actually.
+
+Every one of these features is *just* a clever data structure or algorithm. That's not a metaphor.
+
+## What good DSA does for *you*, the engineer
+
+Three concrete things — beyond passing interviews:
+
+**1. You write less code.** When you know the right structure exists, you reach for it. Engineers who don't know hash maps end up writing nested loops. Engineers who don't know recursion end up writing 200-line state machines.
+
+**2. You read other people's code faster.** You see `Map<String, List<User>>` and immediately know what the author was solving. Without DSA vocabulary, you'd have to puzzle out each example.
+
+**3. You debug performance problems.** When the API is slow, you don't shrug and add a cache. You ask: "what's our access pattern? what data structure does the hot loop walk through? is there a faster shape?" That kind of thinking is what makes the difference between a junior who guesses and a senior who fixes.
+
+## The thing nobody tells you
+
+Most people learn DSA by grinding LeetCode, hating it, then forgetting it. There's a better way.
+
+DSA is **reasoning practice**. The puzzles are just the gym. Once your brain has the patterns — "I have a thing that needs fast lookup → hash map; I have an ordered thing where insert order matters → linked list; I have a recursive structure → tree" — they become *automatic*. You stop solving by inspiration and start solving by recognition.
+
+That's what we're building toward in this course. Not memorizing 200 problems. Building the mental shape-library.
+
+<Callout kind="tip" title="The promise of this course">
+  By the end, when someone hands you a problem, your first thought won't be "ugh, code." It'll be "this looks like X — and that means I want Y." That shift is what changes everything.
+</Callout>
+
+## You don't need to be a genius
+
+A last word, because this trips people up. People who are "good at DSA" are not smarter than you. They have just **seen the patterns more times**. They've been embarrassed by an interview question, gone home, looked it up, and the next time they saw the pattern they recognized it. That's it.
+
+We start with the simplest structure of all next: the array. Don't skip it because you "already know arrays." We're going to build intuition that pays off all the way through trees and graphs.

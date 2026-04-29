@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Redirecting…</title>
+    <script>
+      // GitHub Pages SPA fallback. When a deep-link like /algo/learn/...
+      // 404s, redirect to /algo/?p=/learn/... so the SPA can replay the URL.
+      // BASE is replaced at build time by Vite below via the script in index.html.
+      (function () {
+        var basePrefix = '/algo'; // hard-coded to match VITE_BASE_PATH in the workflow
+        var loc = window.location;
+        var path = loc.pathname.indexOf(basePrefix) === 0
+          ? loc.pathname.slice(basePrefix.length)
+          : loc.pathname;
+        var search = loc.search ? '&q=' + encodeURIComponent(loc.search.slice(1)) : '';
+        loc.replace(
+          loc.protocol + '//' + loc.host + basePrefix + '/?p=' +
+          encodeURIComponent(path) + search + loc.hash
+        );
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
