@@ -4,6 +4,7 @@ import { RunnablePython } from '@/components/RunnablePython'
 import { CodeStepper } from '@/components/CodeStepper'
 import { ArrayViz } from '@/visualizations/ArrayViz'
 import { ArrayCanvas } from '@/visualizations/ArrayCanvas'
+import { HashMapCanvas } from '@/visualizations/HashMapCanvas'
 import { Callout } from '@/components/Callout'
 
 function PreBlock(props: ComponentProps<'pre'>) {
@@ -28,5 +29,6 @@ export const mdxComponents = {
   CodeStepper,
   ArrayViz,
   ArrayCanvas,
+  HashMapCanvas,
   Callout,
 }

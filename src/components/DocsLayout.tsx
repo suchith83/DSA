@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { Sidebar } from './Sidebar'
 import { ThemeToggle } from './ThemeToggle'
+import { Logo } from './Logo'
 
 export function DocsLayout({
   children,
@@ -24,12 +25,7 @@ export function DocsLayout({
             >
               Menu
             </button>
-            <Link to="/" className="font-mono font-bold text-accent text-lg">
-              [DSA]
-            </Link>
-            <span className="hidden sm:inline text-sm text-fg-muted">
-              · learn it the way it clicks
-            </span>
+            <Logo />
           </div>
           <div className="flex items-center gap-2">
             <Link
@@ -43,9 +39,9 @@ export function DocsLayout({
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-[1480px] gap-6 px-4 lg:px-6">
+      <div className="mx-auto flex w-full max-w-[1520px] gap-6 px-4 lg:px-8 xl:px-10">
         {/* Desktop sidebar */}
-        <aside className="hidden lg:block w-60 shrink-0 border-r border-border-subtle h-[calc(100vh-3.5rem)] sticky top-14">
+        <aside className="hidden lg:block w-72 shrink-0 border-r border-border-subtle h-[calc(100vh-3.5rem)] sticky top-14 pl-1 lg:pl-2">
           <Sidebar />
         </aside>
 

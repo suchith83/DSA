@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link, useParams, Navigate } from 'react-router-dom'
 import { DocsLayout } from '@/components/DocsLayout'
 import { TableOfContents } from '@/components/TableOfContents'
-import { getLesson, getNeighbors } from '@/lib/curriculum'
+import { chapters, getLesson, getNeighbors } from '@/lib/curriculum'
 
 export function LessonPage() {
   const params = useParams()
@@ -22,11 +22,9 @@ export function LessonPage() {
   const { prev, next } = getNeighbors(slug)
 
   return (
-    <DocsLayout rightRail={<TableOfContents contentSelector="#lesson-content" />}>
+    <DocsLayout rightRail={<TableOfContents contentSelector="#lesson-content" key={slug} />}>
       <article id="lesson-content" className="prose-lesson max-w-4xl">
-        <div className="text-xs uppercase tracking-wider text-fg-subtle font-semibold mb-2">
-          {lesson.chapterTitle}
-        </div>
+        <ChapterPill chapter={lesson.chapter} title={lesson.chapterTitle} />
         <Component />
       </article>
 
@@ -55,5 +53,17 @@ export function LessonPage() {
         )}
       </nav>
     </DocsLayout>
+  )
+}
+
+function ChapterPill({ chapter, title }: { chapter: string; title: string }) {
+  const c = chapters.find((ch) => ch.id === chapter)
+  return (
+    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-subtle/60 px-2.5 py-1 text-xs text-fg-muted">
+      {c?.glyph && (
+        <span className="font-mono font-semibold text-fg-subtle">{c.glyph}</span>
+      )}
+      <span className="uppercase tracking-wider font-semibold">{title}</span>
+    </div>
   )
 }

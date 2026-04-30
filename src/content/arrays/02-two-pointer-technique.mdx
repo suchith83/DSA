@@ -1,0 +1,250 @@
+---
+title: The two-pointer technique
+slug: arrays/02-two-pointer-technique
+chapter: arrays
+order: 2
+---
+
+# The two-pointer technique
+
+Last lesson we used a hash map to turn an O(n²) problem into O(n) by trading memory for time. The two-pointer technique does the same trick with a different deal: trade a **sorted array** for **constant extra space**.
+
+## The pattern in one sentence
+
+> **Two indices into the same array, moving in a coordinated way, replacing a nested loop with a single pass.**
+
+You've seen it once already. The in-place reverse from [Lesson 5](/learn/foundations/05-the-array) used two pointers — `i` starting at the left, `j` starting at the right, walking toward each other. That's the canonical "converging" two-pointer.
+
+Look at any two-pointer solution and you'll see one of three flavors:
+
+## Three flavors, one idea
+
+### 1. Converging (left + right, moving inward)
+
+Used when you're searching for a pair that satisfies some property — usually in a sorted array.
+
+```text
+   left →                          ← right
+   ↓                                       ↓
+[ 1,  3,  4,  6,  8,  9, 11, 14, 18, 20 ]
+```
+
+Examples: pair-sum in a sorted array, **palindrome check**, container with most water, valid mountain array.
+
+### 2. Same-direction (slow + fast)
+
+Both pointers move forward, but at different speeds. Used to **modify or compress an array in place**.
+
+```text
+slow →  fast →
+↓       ↓
+[ a, b, b, c, c, c, d ]
+```
+
+Examples: **remove duplicates from a sorted array**, move zeros to the end, partition by predicate, cycle detection in linked lists (preview).
+
+### 3. Sliding window (a special case of same-direction)
+
+A "window" between two pointers `[left, right]` slides through the array, growing and shrinking. We'll do this in its own lesson — it deserves the room.
+
+Examples: longest substring without repeats, max sum of subarray of size k, smallest subarray with sum ≥ s.
+
+## Walkthrough 1: Palindrome check (converging)
+
+A palindrome reads the same forward and backward: `racecar`, `level`, `taco cat`. The dumb way: reverse the string and compare. The smart way: walk from both ends with two pointers — if they ever disagree, it's not a palindrome.
+
+<CodeStepper
+  title="Is it a palindrome?"
+  viz="ArrayCanvas"
+  python={`def is_palindrome(s):
+    left = 0
+    right = len(s) - 1
+    while left < right:
+        if s[left] != s[right]:
+            return False
+        left += 1
+        right -= 1
+    return True`}
+  steps={[
+    { line: 1, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], caption: "input s" }, narration: "Check if 'racecar' is a palindrome." },
+    { line: 2, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 0 } }, narration: "left = 0 (start)." },
+    { line: 3, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 0, right: 6 } }, narration: "right = 6 (end)." },
+    { line: 4, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 0, right: 6 } }, narration: "Loop check: 0 < 6? Yes." },
+    { line: 5, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 0, right: 6 }, highlights: [0, 6] }, narration: "Compare s[0]='r' and s[6]='r'. Equal — keep going." },
+    { line: 7, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 1, right: 6 } }, narration: "left++ → 1." },
+    { line: 8, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 1, right: 5 } }, narration: "right-- → 5." },
+    { line: 4, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 1, right: 5 } }, narration: "1 < 5? Yes." },
+    { line: 5, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 1, right: 5 }, highlights: [1, 5] }, narration: "Compare s[1]='a' and s[5]='a'. Match." },
+    { line: 7, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 2, right: 5 } }, narration: "left++ → 2." },
+    { line: 8, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 2, right: 4 } }, narration: "right-- → 4." },
+    { line: 5, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 2, right: 4 }, highlights: [2, 4] }, narration: "Compare 'c' and 'c'. Match." },
+    { line: 7, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 3, right: 4 } }, narration: "left++ → 3." },
+    { line: 8, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 3, right: 3 } }, narration: "right-- → 3. Pointers met." },
+    { line: 4, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], pointers: { left: 3, right: 3 } }, narration: "3 < 3? No. Exit loop." },
+    { line: 9, state: { cells: ['r', 'a', 'c', 'e', 'c', 'a', 'r'], caption: "palindrome ✓" }, narration: "Return True. We checked only n/2 pairs — O(n) time, O(1) space." },
+  ]}
+  java={`static boolean isPalindrome(String s) {
+    int left = 0;
+    int right = s.length() - 1;
+    while (left < right) {
+        if (s.charAt(left) != s.charAt(right)) {
+            return false;
+        }
+        left++;
+        right--;
+    }
+    return true;
+}`}
+/>
+
+Notice we did **not** allocate a reversed string. That's an O(n) memory savings on top of the time win.
+
+## Walkthrough 2: Remove duplicates from a sorted array (same-direction)
+
+> Given a sorted array, remove duplicates **in place** so each element appears only once. Return the new length.
+
+The trick: keep a **slow** pointer at the position where the next unique element should go. A **fast** pointer scans ahead. When fast finds a new value, copy it to slow's position and advance slow.
+
+<CodeStepper
+  title="Remove duplicates in place"
+  viz="ArrayCanvas"
+  python={`def remove_duplicates(nums):
+    if not nums:
+        return 0
+    slow = 0
+    for fast in range(1, len(nums)):
+        if nums[fast] != nums[slow]:
+            slow += 1
+            nums[slow] = nums[fast]
+    return slow + 1`}
+  steps={[
+    { line: 1, state: { cells: [1, 1, 2, 2, 3], caption: "nums (sorted)" }, narration: "Input: [1, 1, 2, 2, 3]. We want to compact it to [1, 2, 3]." },
+    { line: 3, state: { cells: [1, 1, 2, 2, 3], pointers: { slow: 0 } }, narration: "slow = 0. The position where the next unique value goes." },
+    { line: 4, state: { cells: [1, 1, 2, 2, 3], pointers: { slow: 0, fast: 1 }, highlights: [0, 1] }, narration: "fast = 1. Compare nums[1]=1 vs nums[0]=1." },
+    { line: 5, state: { cells: [1, 1, 2, 2, 3], pointers: { slow: 0, fast: 1 } }, narration: "Equal — skip. Don't advance slow." },
+    { line: 4, state: { cells: [1, 1, 2, 2, 3], pointers: { slow: 0, fast: 2 }, highlights: [0, 2] }, narration: "fast = 2. Compare nums[2]=2 vs nums[0]=1." },
+    { line: 5, state: { cells: [1, 1, 2, 2, 3], pointers: { slow: 0, fast: 2 } }, narration: "Different! New unique value found." },
+    { line: 6, state: { cells: [1, 1, 2, 2, 3], pointers: { slow: 1, fast: 2 } }, narration: "slow++ → 1." },
+    { line: 7, state: { cells: [1, 2, 2, 2, 3], pointers: { slow: 1, fast: 2 }, highlights: [1] }, narration: "Copy nums[fast]=2 into nums[slow]=position 1." },
+    { line: 4, state: { cells: [1, 2, 2, 2, 3], pointers: { slow: 1, fast: 3 }, highlights: [1, 3] }, narration: "fast = 3. Compare nums[3]=2 vs nums[1]=2." },
+    { line: 5, state: { cells: [1, 2, 2, 2, 3], pointers: { slow: 1, fast: 3 } }, narration: "Equal — skip." },
+    { line: 4, state: { cells: [1, 2, 2, 2, 3], pointers: { slow: 1, fast: 4 }, highlights: [1, 4] }, narration: "fast = 4. Compare nums[4]=3 vs nums[1]=2." },
+    { line: 5, state: { cells: [1, 2, 2, 2, 3], pointers: { slow: 1, fast: 4 } }, narration: "Different! Another new value." },
+    { line: 6, state: { cells: [1, 2, 2, 2, 3], pointers: { slow: 2, fast: 4 } }, narration: "slow++ → 2." },
+    { line: 7, state: { cells: [1, 2, 3, 2, 3], pointers: { slow: 2, fast: 4 }, highlights: [2] }, narration: "Copy nums[4]=3 into nums[2]." },
+    { line: 8, state: { cells: [1, 2, 3, 2, 3], caption: "first 3 cells = unique values" }, narration: "Loop done. Return slow + 1 = 3. The array's first 3 cells are [1, 2, 3] — done in O(n) time, O(1) extra space." },
+  ]}
+  java={`static int removeDuplicates(int[] nums) {
+    if (nums.length == 0) return 0;
+    int slow = 0;
+    for (int fast = 1; fast < nums.length; fast++) {
+        if (nums[fast] != nums[slow]) {
+            slow++;
+            nums[slow] = nums[fast];
+        }
+    }
+    return slow + 1;
+}`}
+/>
+
+The cells *after* `slow + 1` are leftovers that don't matter — the contract is "the first `length` cells are valid."
+
+## Stretch problem: container with most water
+
+> Given an array `height` where each value is the height of a vertical line, find the two lines that, together with the x-axis, form a container holding the most water.
+
+This is the classic two-pointer problem that *actually* requires you to think. Try it yourself first.
+
+**Hint**: start with `left = 0` and `right = n - 1`. The area is `min(height[left], height[right]) * (right - left)`. Now... which pointer do you move, and why?
+
+<RunnablePython
+  python={`def max_area(height):
+    left = 0
+    right = len(height) - 1
+    best = 0
+    while left < right:
+        h = min(height[left], height[right])
+        w = right - left
+        best = max(best, h * w)
+        # Always move the SHORTER side inward.
+        # Moving the taller side can never help — the height is bounded by the shorter one.
+        if height[left] < height[right]:
+            left += 1
+        else:
+            right -= 1
+    return best
+
+print(max_area([1, 8, 6, 2, 5, 4, 8, 3, 7]))   # 49
+print(max_area([1, 1]))                         # 1
+print(max_area([4, 3, 2, 1, 4]))                # 16
+`}
+  java={`static int maxArea(int[] height) {
+    int left = 0, right = height.length - 1;
+    int best = 0;
+    while (left < right) {
+        int h = Math.min(height[left], height[right]);
+        int w = right - left;
+        best = Math.max(best, h * w);
+        if (height[left] < height[right]) {
+            left++;
+        } else {
+            right--;
+        }
+    }
+    return best;
+}`}
+/>
+
+The reasoning behind "move the shorter side" is subtle: if you move the taller side, the width shrinks and the height is *still* capped by the shorter side, so the area can only stay the same or decrease. Moving the shorter side is the only move that gives you a chance at a taller bottleneck.
+
+Sit with that argument until it clicks. It's the same shape of reasoning that powers a lot of two-pointer proofs.
+
+## When to reach for two-pointer
+
+Mental checklist:
+
+1. **Is the input sorted (or could you sort it)?** Two-pointer thrives on sorted data.
+2. **Are you looking for pairs / triples / a contiguous region?** Two-pointer.
+3. **Do you need O(1) extra space?** Two-pointer (vs hash map's O(n) space).
+4. **Are you modifying the array in place?** Almost always two-pointer, slow/fast variant.
+
+If 2+ of those are yes, reach for two-pointer first.
+
+## Two Sum, revisited
+
+Remember from last lesson: "Two Sum *can* also be solved with two pointers — if the array is sorted." Now you can see how:
+
+<CodeBlock
+  python={`def two_sum_sorted(nums, target):
+    """nums must be sorted ascending."""
+    left, right = 0, len(nums) - 1
+    while left < right:
+        s = nums[left] + nums[right]
+        if s == target:
+            return [left, right]
+        elif s < target:
+            left += 1   # need a bigger sum
+        else:
+            right -= 1  # need a smaller sum
+    return []`}
+  java={`static int[] twoSumSorted(int[] nums, int target) {
+    int left = 0, right = nums.length - 1;
+    while (left < right) {
+        int s = nums[left] + nums[right];
+        if (s == target) return new int[] { left, right };
+        else if (s < target) left++;
+        else right--;
+    }
+    return new int[] {};
+}`}
+/>
+
+**O(n) time, O(1) space** — better than the hash map version on space, *if* the array is already sorted.
+
+So which do you use?
+- **Hash map**: array unsorted, you have memory to spare, you don't need indices in the original order.
+- **Two-pointer**: array sorted (or sortable), memory tight, in-place modification.
+
+Recognizing which tool fits which constraint is the actual skill. The patterns are small. The judgment is where the leverage is.
+
+Next chapter we'll layer in the **sliding window** pattern, which combines two-pointer with a hash map for problems that need both at once.

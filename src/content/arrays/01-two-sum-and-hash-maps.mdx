@@ -1,0 +1,220 @@
+---
+title: Two Sum and the hash map
+slug: arrays/01-two-sum-and-hash-maps
+chapter: arrays
+order: 1
+---
+
+# Two Sum and the hash map
+
+We're going to solve a classic problem two different ways. The slow way you'd write on day one. The fast way you'll write after this lesson. The gap between them is most of what "knowing DSA" actually means.
+
+## The problem
+
+> Given an array of integers `nums` and an integer `target`, return the indices of the two numbers that add up to `target`.
+
+```text
+nums = [2, 7, 11, 15], target = 9
+                       ↑
+                       answer: [0, 1]   because nums[0] + nums[1] == 9
+```
+
+You can assume there's exactly one valid pair, and you can't use the same element twice.
+
+Take 30 seconds. How would you solve this with what you know?
+
+## The obvious answer (and why it's not okay)
+
+The instinctive solution: try every pair.
+
+<CodeBlock
+  python={`def two_sum_brute(nums, target):
+    for i in range(len(nums)):
+        for j in range(i + 1, len(nums)):
+            if nums[i] + nums[j] == target:
+                return [i, j]
+    return []`}
+  java={`int[] twoSumBrute(int[] nums, int target) {
+    for (int i = 0; i < nums.length; i++) {
+        for (int j = i + 1; j < nums.length; j++) {
+            if (nums[i] + nums[j] == target) {
+                return new int[] { i, j };
+            }
+        }
+    }
+    return new int[] {};
+}`}
+/>
+
+Works. Passes the test. But count the operations. For an array of `n` elements, the outer loop runs `n` times and the inner loop runs `n-1`, then `n-2`, ... ≈ `n²/2` total comparisons.
+
+If `n = 1,000,000`? That's roughly **half a trillion comparisons**. Your laptop will sit there and chew on this for minutes — for a problem a kid could solve in their head.
+
+This is **O(n²)**, the time-complexity class you want to avoid whenever possible.
+
+## What if we could remember what we've seen?
+
+Here's the insight that unlocks Two Sum, and a hundred problems like it.
+
+For each number `x` we look at, we don't actually need to scan the rest of the array to see if `target - x` exists. **We just need to know if `target - x` is somewhere we've already passed.**
+
+If only there were a data structure where you could ask "have I seen this value?" in constant time...
+
+There is. It's called a **hash map** (Python: `dict`, Java: `HashMap`).
+
+## Hash maps in 30 seconds
+
+A hash map stores **key → value pairs** with two superpowers:
+
+1. **`map[key] = value`** — insert in O(1) average
+2. **`key in map`** — lookup in O(1) average
+
+How? Internally it converts each key into a number (the **hash**), uses that number as an index into an array of buckets, and stores the entry there. We'll learn the gory details (hash functions, collisions, resizing) in a later chapter — for now, **trust that lookup is "instant"** and use it.
+
+<Callout kind="tip" title="The mental shift">
+  Lots of "fast" algorithms come from this same idea: trade a little extra **memory** for a lot less **time**. Pre-store something so future questions are cheap. Hash maps are the most useful tool in that bag.
+</Callout>
+
+## The O(n) solution
+
+We walk the array once. For each number, we ask the hash map: "have I seen `target - x` before?" If yes, we're done. If no, we add `x` to the map and keep going.
+
+<CodeStepper
+  title="Two Sum, the smart way"
+  viz="ArrayAndHashMap"
+  python={`def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        need = target - x
+        if need in seen:
+            return [seen[need], i]
+        seen[x] = i
+    return []`}
+  steps={[
+    {
+      line: 1,
+      state: { array: { cells: [2, 7, 11, 15], caption: "nums (target = 9)" }, map: { entries: [], caption: "seen" } },
+      narration: "Start. nums = [2, 7, 11, 15], target = 9. We'll walk through once.",
+    },
+    {
+      line: 2,
+      state: { array: { cells: [2, 7, 11, 15] }, map: { entries: [], caption: "seen" } },
+      narration: "Create an empty hash map called `seen`. It will map: number → its index.",
+    },
+    {
+      line: 3,
+      state: { array: { cells: [2, 7, 11, 15], pointers: { i: 0 }, highlights: [0] }, map: { entries: [], caption: "seen" } },
+      narration: "Loop iteration 1: i=0, x=2.",
+    },
+    {
+      line: 4,
+      state: { array: { cells: [2, 7, 11, 15], pointers: { i: 0 }, highlights: [0] }, map: { entries: [], caption: "seen" } },
+      narration: "need = target - x = 9 - 2 = 7. We need to find a 7.",
+    },
+    {
+      line: 5,
+      state: { array: { cells: [2, 7, 11, 15], pointers: { i: 0 }, highlights: [0] }, map: { entries: [], caption: "seen", lookup: { key: 7, found: false } } },
+      narration: "Is 7 in `seen`? No, the map is empty. MISS.",
+    },
+    {
+      line: 7,
+      state: { array: { cells: [2, 7, 11, 15], pointers: { i: 0 } }, map: { entries: [[2, 0]], caption: "seen", highlightKeys: [2] } },
+      narration: "Record that we've seen 2 at index 0. seen = { 2 → 0 }.",
+    },
+    {
+      line: 3,
+      state: { array: { cells: [2, 7, 11, 15], pointers: { i: 1 }, highlights: [1] }, map: { entries: [[2, 0]], caption: "seen" } },
+      narration: "Loop iteration 2: i=1, x=7.",
+    },
+    {
+      line: 4,
+      state: { array: { cells: [2, 7, 11, 15], pointers: { i: 1 }, highlights: [1] }, map: { entries: [[2, 0]], caption: "seen" } },
+      narration: "need = 9 - 7 = 2. We need to find a 2.",
+    },
+    {
+      line: 5,
+      state: { array: { cells: [2, 7, 11, 15], pointers: { i: 1 }, highlights: [1] }, map: { entries: [[2, 0]], caption: "seen", highlightKeys: [2], lookup: { key: 2, found: true } } },
+      narration: "Is 2 in `seen`? YES! It's mapped to index 0. HIT.",
+    },
+    {
+      line: 6,
+      state: { array: { cells: [2, 7, 11, 15], pointers: { i: 1 }, highlights: [0, 1] }, map: { entries: [[2, 0]], caption: "seen", highlightKeys: [2] } },
+      narration: "Return [seen[2], i] = [0, 1]. Done — in just 2 iterations!",
+    },
+  ]}
+/>
+
+Step through it. Notice we **never revisited** any element. We made one pass — that's the whole point. **O(n) time, O(n) extra space.**
+
+## Why this works (and what to take away)
+
+The brute force *re-scans* the array for every element. The hash map version *remembers* what we've seen so the question "have I seen X?" is free.
+
+| Solution | Time | Space | n=1,000,000 |
+|---|---|---|---|
+| Brute force (nested loops) | O(n²) | O(1) | ~10¹² ops · minutes |
+| Hash map (one pass) | O(n) | O(n) | ~10⁶ ops · milliseconds |
+
+A million times faster, for a few extra MB of memory. That's the trade.
+
+## Try it yourself
+
+Below is a runnable sandbox. The starter handles the basic case. Can you handle these edge cases without breaking?
+
+- What if there are duplicates: `nums = [3, 3], target = 6`?
+- What if no pair exists?
+
+<RunnablePython
+  python={`def two_sum(nums, target):
+    seen = {}
+    for i, x in enumerate(nums):
+        need = target - x
+        if need in seen:
+            return [seen[need], i]
+        seen[x] = i
+    return []
+
+# Test cases
+print(two_sum([2, 7, 11, 15], 9))   # [0, 1]
+print(two_sum([3, 2, 4], 6))        # [1, 2]
+print(two_sum([3, 3], 6))           # [0, 1]
+print(two_sum([1, 2, 3], 100))      # []
+`}
+  java={`import java.util.*;
+
+public class TwoSum {
+    static int[] twoSum(int[] nums, int target) {
+        Map<Integer, Integer> seen = new HashMap<>();
+        for (int i = 0; i < nums.length; i++) {
+            int need = target - nums[i];
+            if (seen.containsKey(need)) {
+                return new int[] { seen.get(need), i };
+            }
+            seen.put(nums[i], i);
+        }
+        return new int[] {};
+    }
+
+    public static void main(String[] args) {
+        System.out.println(Arrays.toString(twoSum(new int[]{2, 7, 11, 15}, 9)));
+    }
+}
+`}
+/>
+
+<Callout kind="tip" title="Why we check `need in seen` BEFORE adding `x`">
+  If we added `x` first, we could match a number with itself. For `nums = [3, 3], target = 6`, that would incorrectly return `[0, 0]`. Adding *after* the check guarantees the two indices are different.
+</Callout>
+
+## What this pattern unlocks
+
+Two Sum is the gateway. Once you see "find two/three things that satisfy something" and your brain says **hash map**, you can solve a huge family of problems in O(n) instead of O(n²) or O(n³):
+
+- **Three Sum** — fix one element, two-sum the rest
+- **Group Anagrams** — sort each string, hash-map them by sorted form
+- **Subarray sum equals K** — hash-map running prefix sums (we'll see this)
+- **First non-repeating character** — hash-map character → count
+
+The other half of the array-pattern toolkit is the **two-pointer technique**, which we'll learn next. Two Sum *can* also be solved with two pointers (if the array is sorted) — and recognizing when each tool applies is the whole skill.
+
+Next up: two-pointer.

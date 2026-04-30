@@ -33,9 +33,9 @@
     --color-bg: 13 17 23;
     --color-bg-subtle: 22 27 34;
     --color-bg-raised: 28 33 40;
-    --color-fg: 230 237 243;
-    --color-fg-muted: 155 163 175;
-    --color-fg-subtle: 110 118 129;
+    --color-fg: 201 209 217;
+    --color-fg-muted: 139 148 158;
+    --color-fg-subtle: 101 109 118;
     --color-accent: 88 166 255;
     --color-accent-muted: 56 139 253;
     --color-border: 48 54 61;
@@ -72,7 +72,13 @@
     @apply text-3xl font-bold mt-2 mb-6 text-fg tracking-tight;
   }
   .prose-lesson h2 {
-    @apply text-2xl font-semibold mt-12 mb-4 text-fg scroll-mt-24 tracking-tight;
+    @apply text-2xl font-semibold mt-10 mb-5 pt-10 text-fg scroll-mt-24 tracking-tight;
+    border-top: 1px solid rgb(var(--color-border-subtle));
+  }
+  /* The first H2 sits right after the lesson header — no top rule */
+  .prose-lesson h2:first-of-type {
+    border-top: 0;
+    @apply mt-2 pt-0;
   }
   .prose-lesson h3 {
     @apply text-xl font-semibold mt-8 mb-3 text-fg scroll-mt-24;
@@ -106,6 +112,11 @@
   }
   .prose-lesson table {
     @apply my-6 w-full border-collapse text-sm;
+  }
+  .curriculum-list li::marker {
+    color: rgb(var(--color-fg-subtle));
+    font-family: ui-monospace, Menlo, monospace;
+    font-size: 0.875rem;
   }
   .prose-lesson th,
   .prose-lesson td {
@@ -166,6 +177,13 @@
   background-size: 22px 22px;
   mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
   -webkit-mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+}
+
+/* Hide keyboard tips on touch-only devices */
+@media (hover: none) {
+  .keyboard-tip {
+    display: none;
+  }
 }
 
 /* Code stepper line highlight */

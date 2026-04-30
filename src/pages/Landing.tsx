@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
-import { firstLesson, chapters } from '@/lib/curriculum'
+import { firstLesson, chapters, orderedLessons } from '@/lib/curriculum'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { Logo } from '@/components/Logo'
 import { ArrayViz } from '@/visualizations/ArrayViz'
 
 export function Landing() {
@@ -8,12 +9,7 @@ export function Landing() {
     <div className="min-h-screen bg-bg text-fg">
       <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur">
         <div className="mx-auto max-w-6xl flex h-14 items-center justify-between px-6">
-          <Link
-            to="/"
-            className="font-mono font-bold text-accent text-lg tracking-tight"
-          >
-            [DSA]
-          </Link>
+          <Logo />
           <div className="flex items-center gap-3">
             <Link
               to="/learn"
@@ -40,7 +36,7 @@ export function Landing() {
         <div className="relative mx-auto max-w-3xl px-6 pt-20 pb-16 lg:pt-28 lg:pb-20">
           <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-subtle/60 px-3 py-1 text-xs text-fg-muted mb-8">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            Sprint 1 live · 5 lessons in Foundations
+            {orderedLessons.length} lessons across {chapters.length} chapter{chapters.length === 1 ? '' : 's'} · free, no signup
           </div>
           <h1 className="text-4xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
             Learn DSA the way it
@@ -163,7 +159,7 @@ export function Landing() {
 
       <footer className="border-t border-border-subtle">
         <div className="mx-auto max-w-6xl px-6 py-6 text-sm text-fg-subtle flex items-center justify-between flex-wrap gap-2">
-          <span>A custom course site, built with Vite + React + MDX.</span>
+          <span>Made for engineers who want to actually understand DSA, not memorize it.</span>
           <span className="font-mono text-xs">algo.suchith.space</span>
         </div>
       </footer>

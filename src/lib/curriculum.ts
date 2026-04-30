@@ -34,6 +34,7 @@ const CHAPTER_TITLES: Record<string, string> = {
 
 const CHAPTER_DESCRIPTIONS: Record<string, string> = {
   foundations: 'Start here. Computers, software, and why DSA matters.',
+  arrays: 'The most important data structure to truly understand. Patterns that show up everywhere.',
 }
 
 const CHAPTER_GLYPHS: Record<string, string> = {

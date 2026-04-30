@@ -1,7 +1,22 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { ArrayCanvas, type ArrayCanvasState } from '@/visualizations/ArrayCanvas'
+import { HashMapCanvas, type HashMapCanvasState } from '@/visualizations/HashMapCanvas'
 import { highlight } from '@/lib/highlighter'
 import { useCodeLangPref, type CodeLang } from '@/lib/codeLangPref'
+
+export type StepperVizMode = 'ArrayCanvas' | 'HashMapCanvas' | 'ArrayAndHashMap' | 'none'
+
+/**
+ * State shape depends on the chosen `viz`:
+ *  - "ArrayCanvas"      → ArrayCanvasState
+ *  - "HashMapCanvas"    → HashMapCanvasState
+ *  - "ArrayAndHashMap"  → { array: ArrayCanvasState, map: HashMapCanvasState }
+ *  - "none"             → ignored
+ */
+export type StepperState = ArrayCanvasState | HashMapCanvasState | {
+  array: ArrayCanvasState
+  map: HashMapCanvasState
+}
 
 export type StepperStep = {
   /** 1-indexed line number to highlight as "current". */
@@ -9,7 +24,7 @@ export type StepperStep = {
   /** Additional lines to faintly highlight (e.g., the body of the loop being entered). */
   secondaryLines?: number[]
   /** State object passed to the visualization component. Shape depends on `viz`. */
-  state: ArrayCanvasState
+  state: StepperState
   /** Plain-language explanation of what this step does. */
   narration?: string
 }
@@ -17,8 +32,8 @@ export type StepperStep = {
 type Props = {
   python: string
   java?: string
-  /** Which visualization renders the state. Currently only "ArrayCanvas". */
-  viz?: 'ArrayCanvas' | 'none'
+  /** Which visualization renders the state. */
+  viz?: StepperVizMode
   /** Steps for the Python version. If `javaSteps` is omitted, the same steps are reused for Java. */
   steps: StepperStep[]
   javaSteps?: StepperStep[]
@@ -120,9 +135,23 @@ export function CodeStepper({
         </div>
 
         {/* Viz panel */}
-        <div className="p-4">
-          {viz === 'ArrayCanvas' && <ArrayCanvas state={step.state} />}
-          {viz === 'none' && null}
+        <div className="p-4 space-y-3">
+          {viz === 'ArrayCanvas' && (
+            <ArrayCanvas state={step.state as ArrayCanvasState} />
+          )}
+          {viz === 'HashMapCanvas' && (
+            <HashMapCanvas state={step.state as HashMapCanvasState} />
+          )}
+          {viz === 'ArrayAndHashMap' && (
+            <>
+              <ArrayCanvas
+                state={(step.state as { array: ArrayCanvasState; map: HashMapCanvasState }).array}
+              />
+              <HashMapCanvas
+                state={(step.state as { array: ArrayCanvasState; map: HashMapCanvasState }).map}
+              />
+            </>
+          )}
         </div>
       </div>
 
@@ -172,7 +201,7 @@ export function CodeStepper({
             Reset
           </button>
         </div>
-        <div className="text-[11px] text-fg-subtle">
+        <div className="text-[11px] text-fg-subtle keyboard-tip">
           Tip: focus this block, then use ← → to step and space to play/pause.
         </div>
       </div>

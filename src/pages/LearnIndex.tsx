@@ -16,10 +16,9 @@ export function LearnIndex() {
           <section key={c.id} className="mt-10">
             <h2>{c.title}</h2>
             {c.description && <p className="text-fg-muted">{c.description}</p>}
-            <ol className="mt-4 space-y-1">
-              {c.lessons.map((l, i) => (
+            <ol className="curriculum-list mt-4 space-y-1.5 pl-8">
+              {c.lessons.map((l) => (
                 <li key={l.slug}>
-                  <span className="text-fg-subtle font-mono mr-2">{i + 1}.</span>
                   <Link to={`/learn/${l.slug}`}>{l.title}</Link>
                 </li>
               ))}
