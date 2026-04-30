@@ -103,13 +103,75 @@ System.out.println(indexOf(nums, 9)); // 2
 
 Notice the toggle at the top of the code block — flip between Python and Java. Your choice persists across every block in the course.
 
+## Walking through code, line by line
+
+Let's slow down and *watch* the two-pointer reverse run. Click **Next** to step through. Watch how `i` and `j` move toward each other and what happens to the cells.
+
+<CodeStepper
+  title="Reverse an array in place"
+  python={`def reverse_in_place(arr):
+    i = 0
+    j = len(arr) - 1
+    while i < j:
+        arr[i], arr[j] = arr[j], arr[i]
+        i += 1
+        j -= 1
+    return arr`}
+  steps={[
+    { line: 1, state: { cells: [1, 2, 3, 4, 5], caption: "input arr" }, narration: "Starting input: [1, 2, 3, 4, 5]." },
+    { line: 2, state: { cells: [1, 2, 3, 4, 5], pointers: { i: 0 } }, narration: "i = 0 (left pointer at the start)." },
+    { line: 3, state: { cells: [1, 2, 3, 4, 5], pointers: { i: 0, j: 4 } }, narration: "j = 4 (right pointer at the end)." },
+    { line: 4, state: { cells: [1, 2, 3, 4, 5], pointers: { i: 0, j: 4 } }, narration: "Loop check: i (0) < j (4)? Yes. Enter the loop." },
+    { line: 5, state: { cells: [5, 2, 3, 4, 1], pointers: { i: 0, j: 4 }, highlights: [0, 4] }, narration: "Swap arr[i] and arr[j]. The 1 and 5 trade places." },
+    { line: 6, state: { cells: [5, 2, 3, 4, 1], pointers: { i: 1, j: 4 } }, narration: "i becomes 1." },
+    { line: 7, state: { cells: [5, 2, 3, 4, 1], pointers: { i: 1, j: 3 } }, narration: "j becomes 3." },
+    { line: 4, state: { cells: [5, 2, 3, 4, 1], pointers: { i: 1, j: 3 } }, narration: "Loop check: 1 < 3? Yes. Continue." },
+    { line: 5, state: { cells: [5, 4, 3, 2, 1], pointers: { i: 1, j: 3 }, highlights: [1, 3] }, narration: "Swap arr[1] and arr[3]." },
+    { line: 6, state: { cells: [5, 4, 3, 2, 1], pointers: { i: 2, j: 3 } }, narration: "i becomes 2." },
+    { line: 7, state: { cells: [5, 4, 3, 2, 1], pointers: { i: 2, j: 2 } }, narration: "j becomes 2." },
+    { line: 4, state: { cells: [5, 4, 3, 2, 1], pointers: { i: 2, j: 2 } }, narration: "Loop check: 2 < 2? No. Pointers met in the middle — exit the loop." },
+    { line: 8, state: { cells: [5, 4, 3, 2, 1], caption: "reversed" }, narration: "Return the array. Done in O(n) time, O(1) extra space." },
+  ]}
+  java={`static void reverseInPlace(int[] arr) {
+    int i = 0;
+    int j = arr.length - 1;
+    while (i < j) {
+        int tmp = arr[i];
+        arr[i] = arr[j];
+        arr[j] = tmp;
+        i++;
+        j--;
+    }
+}`}
+  javaSteps={[
+    { line: 1, state: { cells: [1, 2, 3, 4, 5], caption: "input arr" }, narration: "Starting input: [1, 2, 3, 4, 5]." },
+    { line: 2, state: { cells: [1, 2, 3, 4, 5], pointers: { i: 0 } }, narration: "i = 0 (left pointer at the start)." },
+    { line: 3, state: { cells: [1, 2, 3, 4, 5], pointers: { i: 0, j: 4 } }, narration: "j = 4 (right pointer at the end)." },
+    { line: 4, state: { cells: [1, 2, 3, 4, 5], pointers: { i: 0, j: 4 } }, narration: "Loop check: i (0) < j (4)? Yes. Enter the loop." },
+    { line: 5, state: { cells: [1, 2, 3, 4, 5], pointers: { i: 0, j: 4 }, highlights: [0] }, narration: "Save arr[i] in a temporary variable so we don't lose it." },
+    { line: 6, state: { cells: [5, 2, 3, 4, 5], pointers: { i: 0, j: 4 }, highlights: [0, 4] }, narration: "arr[i] = arr[j]. Position 0 is now 5." },
+    { line: 7, state: { cells: [5, 2, 3, 4, 1], pointers: { i: 0, j: 4 }, highlights: [4] }, narration: "arr[j] = tmp. Position 4 gets the original value (1)." },
+    { line: 8, state: { cells: [5, 2, 3, 4, 1], pointers: { i: 1, j: 4 } }, narration: "i++" },
+    { line: 9, state: { cells: [5, 2, 3, 4, 1], pointers: { i: 1, j: 3 } }, narration: "j--" },
+    { line: 4, state: { cells: [5, 2, 3, 4, 1], pointers: { i: 1, j: 3 } }, narration: "Loop check: 1 < 3? Yes. Continue." },
+    { line: 5, state: { cells: [5, 2, 3, 4, 1], pointers: { i: 1, j: 3 }, highlights: [1] }, narration: "Save arr[1] = 2 to tmp." },
+    { line: 6, state: { cells: [5, 4, 3, 4, 1], pointers: { i: 1, j: 3 }, highlights: [1, 3] }, narration: "arr[1] = arr[3]." },
+    { line: 7, state: { cells: [5, 4, 3, 2, 1], pointers: { i: 1, j: 3 }, highlights: [3] }, narration: "arr[3] = tmp = 2." },
+    { line: 8, state: { cells: [5, 4, 3, 2, 1], pointers: { i: 2, j: 3 } }, narration: "i++" },
+    { line: 9, state: { cells: [5, 4, 3, 2, 1], pointers: { i: 2, j: 2 } }, narration: "j--" },
+    { line: 4, state: { cells: [5, 4, 3, 2, 1], pointers: { i: 2, j: 2 } }, narration: "Loop check: 2 < 2? No. Exit the loop." },
+    { line: 10, state: { cells: [5, 4, 3, 2, 1], caption: "reversed" }, narration: "Method returns. Array is reversed in place." },
+  ]}
+/>
+
+That **two-pointer swap** is one of the most useful patterns you'll see in this course. Remember it.
+
 ## Try it yourself
 
-Below is a runnable Python sandbox. Click **Run** — the first run downloads Python (≈6MB) and then it's cached. Hit **Edit** to change the code.
+Now run the same algorithm yourself. Click **Run** — the first run downloads Python (≈6MB) and then it's cached. Hit **Edit** to change the code.
 
 <RunnablePython
   python={`def reverse_in_place(arr):
-    """Reverse an array without allocating a new one. O(n) time, O(1) extra space."""
     i, j = 0, len(arr) - 1
     while i < j:
         arr[i], arr[j] = arr[j], arr[i]   # two-pointer swap
@@ -142,8 +204,6 @@ public class Reverse {
 }
 `}
 />
-
-That **two-pointer swap** is one of the most useful patterns you'll see in this course. Remember it.
 
 ## The mental model to walk away with
 

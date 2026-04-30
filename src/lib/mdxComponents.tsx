@@ -1,7 +1,9 @@
 import type { ComponentProps } from 'react'
 import { CodeBlock } from '@/components/CodeBlock'
 import { RunnablePython } from '@/components/RunnablePython'
+import { CodeStepper } from '@/components/CodeStepper'
 import { ArrayViz } from '@/visualizations/ArrayViz'
+import { ArrayCanvas } from '@/visualizations/ArrayCanvas'
 import { Callout } from '@/components/Callout'
 
 function PreBlock(props: ComponentProps<'pre'>) {
@@ -23,6 +25,8 @@ export const mdxComponents = {
   // make them available without per-lesson imports.
   CodeBlock,
   RunnablePython,
+  CodeStepper,
   ArrayViz,
+  ArrayCanvas,
   Callout,
 }

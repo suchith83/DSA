@@ -1,89 +1,157 @@
 import { Link } from 'react-router-dom'
 import { firstLesson, chapters } from '@/lib/curriculum'
 import { ThemeToggle } from '@/components/ThemeToggle'
+import { ArrayViz } from '@/visualizations/ArrayViz'
 
 export function Landing() {
   return (
     <div className="min-h-screen bg-bg text-fg">
-      <header className="border-b border-border">
-        <div className="mx-auto max-w-5xl flex h-14 items-center justify-between px-6">
-          <Link to="/" className="font-mono font-bold text-accent text-lg">
+      <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur">
+        <div className="mx-auto max-w-6xl flex h-14 items-center justify-between px-6">
+          <Link
+            to="/"
+            className="font-mono font-bold text-accent text-lg tracking-tight"
+          >
             [DSA]
           </Link>
           <div className="flex items-center gap-3">
-            <Link to="/learn" className="text-sm text-fg-muted hover:text-fg">
+            <Link
+              to="/learn"
+              className="text-sm text-fg-muted hover:text-fg transition px-2"
+            >
               Curriculum
             </Link>
+            <a
+              href="https://github.com/suchith83/DSA"
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm text-fg-muted hover:text-fg transition px-2"
+            >
+              GitHub
+            </a>
             <ThemeToggle />
           </div>
         </div>
       </header>
 
-      <main className="mx-auto max-w-3xl px-6 py-16 lg:py-24">
-        <h1 className="text-4xl lg:text-5xl font-bold leading-tight tracking-tight">
-          Learn DSA the way it
-          <br />
-          <span className="text-accent">actually clicks.</span>
-        </h1>
-        <p className="mt-6 text-lg text-fg-muted leading-relaxed">
-          A practical Data Structures and Algorithms course for working software engineers.
-          Step-through visualizations, runnable Python, Java side-by-side. No fluff.
-        </p>
+      {/* Hero */}
+      <section className="relative">
+        <div className="absolute inset-0 hero-dotted-bg pointer-events-none" />
+        <div className="relative mx-auto max-w-3xl px-6 pt-20 pb-16 lg:pt-28 lg:pb-20">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-subtle/60 px-3 py-1 text-xs text-fg-muted mb-8">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            Sprint 1 live · 5 lessons in Foundations
+          </div>
+          <h1 className="text-4xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
+            Learn DSA the way it
+            <br />
+            <span className="hero-gradient-text">actually clicks.</span>
+          </h1>
+          <p className="mt-6 text-lg text-fg-muted leading-relaxed max-w-xl">
+            A practical Data Structures and Algorithms course for working
+            software engineers. Step-through visualizations, runnable Python,
+            Java side-by-side. No fluff.
+          </p>
 
-        <div className="mt-10 flex flex-wrap gap-3">
-          {firstLesson && (
+          <div className="mt-10 flex flex-wrap gap-3">
+            {firstLesson && (
+              <Link
+                to={`/learn/${firstLesson.slug}`}
+                className="rounded-md bg-accent text-white px-5 py-2.5 font-medium hover:bg-accent-muted transition shadow-sm"
+              >
+                Start learning →
+              </Link>
+            )}
             <Link
-              to={`/learn/${firstLesson.slug}`}
-              className="rounded-md bg-accent text-white px-5 py-2.5 font-medium hover:bg-accent-muted"
+              to="/learn"
+              className="rounded-md border border-border px-5 py-2.5 font-medium hover:bg-bg-subtle transition"
             >
-              Start learning →
+              Browse curriculum
             </Link>
-          )}
-          <Link
-            to="/learn"
-            className="rounded-md border border-border px-5 py-2.5 font-medium hover:bg-bg-subtle"
-          >
-            Browse curriculum
-          </Link>
+          </div>
         </div>
+      </section>
 
-        <section className="mt-20">
-          <h2 className="text-xs uppercase tracking-wider text-fg-subtle font-semibold mb-4">
-            What's inside
-          </h2>
-          <div className="grid gap-4 sm:grid-cols-2">
-            <Feature title="Step-through visualizations">
-              See arrays, lists, recursion, and trees animate as you click. Memory layout you
-              can poke at, not slides you stare at.
+      <main className="mx-auto max-w-3xl px-6 pb-20">
+        {/* What's inside */}
+        <section className="mt-4">
+          <SectionLabel>What's inside</SectionLabel>
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <Feature
+              icon={<IconStep />}
+              title="Step-through visualizations"
+            >
+              See arrays, lists, recursion, and trees animate as you click.
+              Memory layout you can poke at, not slides you stare at.
             </Feature>
-            <Feature title="Runnable Python in the browser">
-              Edit the code, hit Run. No setup, no installs. Powered by Pyodide.
+            <Feature
+              icon={<IconRun />}
+              title="Runnable Python in the browser"
+            >
+              Edit the code, hit Run. No setup, no installs. Powered by
+              Pyodide running entirely in your browser.
             </Feature>
-            <Feature title="Python ↔ Java toggle">
-              Every code block flips between the two. Pick whichever language you think in.
+            <Feature
+              icon={<IconToggle />}
+              title="Python ↔ Java toggle"
+            >
+              Every code block flips between the two. Pick whichever language
+              you think in. Preference persists.
             </Feature>
-            <Feature title="Built for builders, not interviews">
-              Pattern recognition, not problem memorization. The vocabulary stays with you.
+            <Feature
+              icon={<IconSpark />}
+              title="Built for builders, not interviews"
+            >
+              Pattern recognition, not problem memorization. The vocabulary
+              stays with you long after the course.
             </Feature>
           </div>
         </section>
 
-        <section className="mt-16">
-          <h2 className="text-xs uppercase tracking-wider text-fg-subtle font-semibold mb-4">
-            Curriculum so far
-          </h2>
-          <ul className="divide-y divide-border-subtle border border-border-subtle rounded-md overflow-hidden">
+        {/* Live demo of ArrayViz */}
+        <section className="mt-20">
+          <SectionLabel>Try it now</SectionLabel>
+          <p className="mt-2 text-fg-muted text-sm">
+            Every visualization in the course feels like this — click around.
+            This is the array visualization from{' '}
+            <Link
+              to="/learn/foundations/05-the-array"
+              className="text-accent hover:text-accent-muted underline underline-offset-2"
+            >
+              Lesson 5
+            </Link>
+            .
+          </p>
+          <div className="mt-2">
+            <ArrayViz />
+          </div>
+        </section>
+
+        {/* Curriculum */}
+        <section className="mt-20">
+          <SectionLabel>Curriculum so far</SectionLabel>
+          <ul className="mt-4 divide-y divide-border-subtle border border-border-subtle rounded-md overflow-hidden">
             {chapters.map((c) => (
-              <li key={c.id} className="px-4 py-3 flex items-center justify-between">
-                <div>
-                  <div className="font-medium">{c.title}</div>
-                  <div className="text-sm text-fg-subtle">
-                    {c.description ?? `${c.lessons.length} lessons`}
+              <li
+                key={c.id}
+                className="px-4 py-3 flex items-center justify-between gap-4"
+              >
+                <div className="flex items-center gap-3 min-w-0">
+                  {c.glyph && (
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md font-mono text-xs font-semibold bg-bg-subtle text-fg-muted">
+                      {c.glyph}
+                    </span>
+                  )}
+                  <div className="min-w-0">
+                    <div className="font-medium truncate">{c.title}</div>
+                    <div className="text-sm text-fg-subtle truncate">
+                      {c.description ?? `${c.lessons.length} lessons`}
+                    </div>
                   </div>
                 </div>
                 <Link
                   to={`/learn/${c.lessons[0].slug}`}
-                  className="text-sm text-accent hover:text-accent-muted"
+                  className="text-sm text-accent hover:text-accent-muted shrink-0"
                 >
                   Start →
                 </Link>
@@ -93,20 +161,83 @@ export function Landing() {
         </section>
       </main>
 
-      <footer className="border-t border-border mt-20">
-        <div className="mx-auto max-w-5xl px-6 py-6 text-sm text-fg-subtle">
-          A custom course site, built with Vite + React + MDX.
+      <footer className="border-t border-border-subtle">
+        <div className="mx-auto max-w-6xl px-6 py-6 text-sm text-fg-subtle flex items-center justify-between flex-wrap gap-2">
+          <span>A custom course site, built with Vite + React + MDX.</span>
+          <span className="font-mono text-xs">algo.suchith.space</span>
         </div>
       </footer>
     </div>
   )
 }
 
-function Feature({ title, children }: { title: string; children: React.ReactNode }) {
+function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="rounded-md border border-border-subtle p-4">
+    <h2 className="text-xs uppercase tracking-wider text-fg-subtle font-semibold">
+      {children}
+    </h2>
+  )
+}
+
+function Feature({
+  icon,
+  title,
+  children,
+}: {
+  icon: React.ReactNode
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <div className="group rounded-lg border border-border-subtle p-5 transition hover:border-accent/40 hover:bg-bg-subtle/40">
+      <div className="text-accent mb-3">{icon}</div>
       <div className="font-semibold mb-1">{title}</div>
-      <div className="text-sm text-fg-muted">{children}</div>
+      <div className="text-sm text-fg-muted leading-relaxed">{children}</div>
     </div>
+  )
+}
+
+/* Inline SVG icons — small hand-drawn feel, theme-aware via currentColor */
+function IconStep() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="9" width="4" height="6" rx="0.5" />
+      <rect x="10" y="9" width="4" height="6" rx="0.5" />
+      <rect x="17" y="9" width="4" height="6" rx="0.5" />
+      <path d="M5 6 V8" />
+      <path d="M19 6 V8" />
+    </svg>
+  )
+}
+
+function IconRun() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <polygon points="6 4 20 12 6 20" fill="currentColor" fillOpacity="0.15" />
+    </svg>
+  )
+}
+
+function IconToggle() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 8 H16 L12 4" />
+      <path d="M20 16 H8 L12 20" />
+    </svg>
+  )
+}
+
+function IconSpark() {
+  return (
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3 V8" />
+      <path d="M12 16 V21" />
+      <path d="M3 12 H8" />
+      <path d="M16 12 H21" />
+      <path d="M5.5 5.5 L9 9" />
+      <path d="M15 15 L18.5 18.5" />
+      <path d="M18.5 5.5 L15 9" />
+      <path d="M9 15 L5.5 18.5" />
+    </svg>
   )
 }

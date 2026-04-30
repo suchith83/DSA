@@ -23,14 +23,14 @@ export function LessonPage() {
 
   return (
     <DocsLayout rightRail={<TableOfContents contentSelector="#lesson-content" />}>
-      <article id="lesson-content" className="prose-lesson max-w-3xl">
+      <article id="lesson-content" className="prose-lesson max-w-4xl">
         <div className="text-xs uppercase tracking-wider text-fg-subtle font-semibold mb-2">
           {lesson.chapterTitle}
         </div>
         <Component />
       </article>
 
-      <nav className="max-w-3xl mt-16 pt-6 border-t border-border-subtle flex items-center justify-between gap-4">
+      <nav className="max-w-4xl mt-16 pt-6 border-t border-border-subtle flex items-center justify-between gap-4">
         {prev ? (
           <Link
             to={`/learn/${prev.slug}`}

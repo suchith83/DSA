@@ -9,34 +9,27 @@ export default {
     extend: {
       colors: {
         bg: {
-          DEFAULT: '#0d1117',
-          subtle: '#161b22',
-          raised: '#1c2128',
+          DEFAULT: 'rgb(var(--color-bg) / <alpha-value>)',
+          subtle: 'rgb(var(--color-bg-subtle) / <alpha-value>)',
+          raised: 'rgb(var(--color-bg-raised) / <alpha-value>)',
         },
         fg: {
-          DEFAULT: '#e6edf3',
-          muted: '#9ba3af',
-          subtle: '#6e7681',
+          DEFAULT: 'rgb(var(--color-fg) / <alpha-value>)',
+          muted: 'rgb(var(--color-fg-muted) / <alpha-value>)',
+          subtle: 'rgb(var(--color-fg-subtle) / <alpha-value>)',
         },
         accent: {
-          DEFAULT: '#58a6ff',
-          muted: '#388bfd',
+          DEFAULT: 'rgb(var(--color-accent) / <alpha-value>)',
+          muted: 'rgb(var(--color-accent-muted) / <alpha-value>)',
         },
         border: {
-          DEFAULT: '#30363d',
-          subtle: '#21262d',
+          DEFAULT: 'rgb(var(--color-border) / <alpha-value>)',
+          subtle: 'rgb(var(--color-border-subtle) / <alpha-value>)',
         },
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'monospace'],
-      },
-      typography: {
-        DEFAULT: {
-          css: {
-            maxWidth: 'none',
-          },
-        },
       },
     },
   },

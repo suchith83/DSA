@@ -43,7 +43,7 @@ export function DocsLayout({
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-[1400px] gap-6 px-4 lg:px-6">
+      <div className="mx-auto flex w-full max-w-[1480px] gap-6 px-4 lg:px-6">
         {/* Desktop sidebar */}
         <aside className="hidden lg:block w-60 shrink-0 border-r border-border-subtle h-[calc(100vh-3.5rem)] sticky top-14">
           <Sidebar />

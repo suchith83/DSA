@@ -2,37 +2,77 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Color tokens via CSS variables.
+ * Light theme is the default (`:root`); `html.dark` overrides for dark mode.
+ * Tailwind reads these in tailwind.config.js via `rgb(var(--color-x) / <alpha-value>)`.
+ *
+ * Format: `R G B` triplets (no commas, no rgb() wrapper) so Tailwind can apply
+ * opacity modifiers like `bg-bg/50`.
+ */
 @layer base {
+  :root {
+    --color-bg: 255 255 255;
+    --color-bg-subtle: 246 248 250;
+    --color-bg-raised: 255 255 255;
+    --color-fg: 31 35 40;
+    --color-fg-muted: 87 96 106;
+    --color-fg-subtle: 110 119 129;
+    --color-accent: 9 105 218;
+    --color-accent-muted: 31 122 234;
+    --color-border: 208 215 222;
+    --color-border-subtle: 215 223 230;
+    --color-callout-info-border: 9 105 218;
+    --color-callout-warn-border: 154 103 0;
+    --color-callout-tip-border: 26 127 55;
+
+    color-scheme: light;
+  }
+
+  html.dark {
+    --color-bg: 13 17 23;
+    --color-bg-subtle: 22 27 34;
+    --color-bg-raised: 28 33 40;
+    --color-fg: 230 237 243;
+    --color-fg-muted: 155 163 175;
+    --color-fg-subtle: 110 118 129;
+    --color-accent: 88 166 255;
+    --color-accent-muted: 56 139 253;
+    --color-border: 48 54 61;
+    --color-border-subtle: 33 38 45;
+    --color-callout-info-border: 88 166 255;
+    --color-callout-warn-border: 210 153 34;
+    --color-callout-tip-border: 63 185 80;
+
+    color-scheme: dark;
+  }
+
   html {
     scroll-behavior: smooth;
   }
   body {
+    background: rgb(var(--color-bg));
+    color: rgb(var(--color-fg));
     font-feature-settings: 'cv11', 'ss01', 'ss03';
-  }
-  :root {
-    color-scheme: light dark;
-  }
-  html.dark {
-    color-scheme: dark;
-  }
-  html:not(.dark) {
-    color-scheme: light;
-  }
-  html:not(.dark) body {
-    background: #ffffff;
-    color: #1f2328;
   }
 }
 
 @layer components {
   .prose-lesson {
-    @apply text-fg leading-7;
+    @apply text-fg leading-[1.75];
+  }
+  /* Cap width on text-only elements for readability; widgets/tables go full-width. */
+  .prose-lesson > p,
+  .prose-lesson > ul,
+  .prose-lesson > ol,
+  .prose-lesson > blockquote {
+    max-width: 70ch;
   }
   .prose-lesson h1 {
-    @apply text-3xl font-bold mt-2 mb-6 text-fg;
+    @apply text-3xl font-bold mt-2 mb-6 text-fg tracking-tight;
   }
   .prose-lesson h2 {
-    @apply text-2xl font-semibold mt-10 mb-4 text-fg scroll-mt-24;
+    @apply text-2xl font-semibold mt-12 mb-4 text-fg scroll-mt-24 tracking-tight;
   }
   .prose-lesson h3 {
     @apply text-xl font-semibold mt-8 mb-3 text-fg scroll-mt-24;
@@ -74,31 +114,6 @@
   .prose-lesson th {
     @apply bg-bg-subtle font-semibold;
   }
-
-  /* Light mode overrides */
-  html:not(.dark) .prose-lesson {
-    color: #1f2328;
-  }
-  html:not(.dark) .prose-lesson h1,
-  html:not(.dark) .prose-lesson h2,
-  html:not(.dark) .prose-lesson h3,
-  html:not(.dark) .prose-lesson strong {
-    color: #1f2328;
-  }
-  html:not(.dark) .prose-lesson code:not(pre code) {
-    background: #f3f4f6;
-    color: #0969da;
-  }
-  html:not(.dark) .prose-lesson th {
-    background: #f6f8fa;
-  }
-  html:not(.dark) .prose-lesson th,
-  html:not(.dark) .prose-lesson td {
-    border-color: #d0d7de;
-  }
-  html:not(.dark) .prose-lesson blockquote {
-    color: #57606a;
-  }
 }
 
 /* Custom scrollbar for sidebars */
@@ -107,11 +122,11 @@
   height: 8px;
 }
 .thin-scroll::-webkit-scrollbar-thumb {
-  background: rgba(110, 118, 129, 0.3);
+  background: rgb(var(--color-fg-subtle) / 0.3);
   border-radius: 4px;
 }
 .thin-scroll::-webkit-scrollbar-thumb:hover {
-  background: rgba(110, 118, 129, 0.5);
+  background: rgb(var(--color-fg-subtle) / 0.5);
 }
 .thin-scroll::-webkit-scrollbar-track {
   background: transparent;
@@ -119,12 +134,45 @@
 
 /* Shiki code block container */
 .shiki-block pre {
-  @apply m-0 p-4 overflow-x-auto bg-bg-subtle text-sm rounded-b-md;
+  @apply m-0 p-4 overflow-x-auto text-sm rounded-b-md;
+  background: rgb(var(--color-bg-subtle)) !important;
   font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, monospace;
-}
-html:not(.dark) .shiki-block pre {
-  background: #f6f8fa !important;
 }
 .shiki-block pre code {
   @apply font-mono;
+  /* Shiki injects inline color styles per token; we let those win. */
+}
+
+/* Hero gradient text on landing */
+.hero-gradient-text {
+  background: linear-gradient(
+    135deg,
+    rgb(var(--color-accent)) 0%,
+    rgb(var(--color-accent-muted)) 50%,
+    rgb(168 85 247) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+/* Dotted background for hero */
+.hero-dotted-bg {
+  background-image: radial-gradient(
+    circle,
+    rgb(var(--color-fg-subtle) / 0.18) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+}
+
+/* Code stepper line highlight */
+.codestep-line-active {
+  background: rgb(var(--color-accent) / 0.18);
+  box-shadow: inset 2px 0 0 rgb(var(--color-accent));
+}
+.codestep-line-secondary {
+  background: rgb(var(--color-accent) / 0.08);
 }

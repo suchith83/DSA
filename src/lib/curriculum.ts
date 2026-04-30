@@ -13,12 +13,16 @@ export type Lesson = {
   chapterTitle: string
   order: number
   Component: ComponentType
+  /** Optional one-level nested sub-lessons (e.g., a problem set under a topic). */
+  subLessons?: Lesson[]
 }
 
 export type Chapter = {
   id: string
   title: string
   description?: string
+  /** Single character or short emoji-style marker rendered before the chapter title. */
+  glyph?: string
   lessons: Lesson[]
 }
 
@@ -30,6 +34,12 @@ const CHAPTER_TITLES: Record<string, string> = {
 
 const CHAPTER_DESCRIPTIONS: Record<string, string> = {
   foundations: 'Start here. Computers, software, and why DSA matters.',
+}
+
+const CHAPTER_GLYPHS: Record<string, string> = {
+  foundations: '0',
+  arrays: '1',
+  'linked-lists': '2',
 }
 
 const CHAPTER_ORDER = ['foundations', 'arrays', 'linked-lists']
@@ -71,6 +81,7 @@ export const chapters: Chapter[] = CHAPTER_ORDER.flatMap((id) => {
     id,
     title: CHAPTER_TITLES[id] ?? id,
     description: CHAPTER_DESCRIPTIONS[id],
+    glyph: CHAPTER_GLYPHS[id],
     lessons: chapterLessons,
   }
   return [chapter]

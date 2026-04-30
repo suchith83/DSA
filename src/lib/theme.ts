@@ -7,7 +7,11 @@ function readTheme(): Theme {
     const t = localStorage.getItem('theme')
     if (t === 'light' || t === 'dark') return t
   } catch {}
-  return document.documentElement.classList.contains('dark') ? 'dark' : 'dark'
+  // Default to dark unless the user's OS prefers light.
+  if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-color-scheme: light)').matches) {
+    return 'light'
+  }
+  return 'dark'
 }
 
 function applyTheme(t: Theme) {

@@ -203,9 +203,9 @@ export function ArrayViz({
       </div>
 
       <style>{`
-        .btn { padding: 0.25rem 0.625rem; border: 1px solid #30363d; border-radius: 0.375rem; font-size: 0.8125rem; background: rgba(255,255,255,0.02); }
-        .btn:hover { background: rgba(255,255,255,0.06); }
-        .num { width: 4rem; padding: 0.25rem 0.5rem; border: 1px solid #30363d; border-radius: 0.375rem; background: rgba(0,0,0,0.2); color: inherit; font-family: ui-monospace, Menlo, monospace; font-size: 0.8125rem; }
+        .btn { padding: 0.25rem 0.625rem; border: 1px solid rgb(var(--color-border)); border-radius: 0.375rem; font-size: 0.8125rem; background: rgb(var(--color-bg-raised)); color: rgb(var(--color-fg)); }
+        .btn:hover { background: rgb(var(--color-bg-subtle)); border-color: rgb(var(--color-accent) / 0.5); }
+        .num { width: 4rem; padding: 0.25rem 0.5rem; border: 1px solid rgb(var(--color-border)); border-radius: 0.375rem; background: rgb(var(--color-bg)); color: rgb(var(--color-fg)); font-family: ui-monospace, Menlo, monospace; font-size: 0.8125rem; }
       `}</style>
     </div>
   )

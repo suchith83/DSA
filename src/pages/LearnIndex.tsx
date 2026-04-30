@@ -5,7 +5,7 @@ import { chapters } from '@/lib/curriculum'
 export function LearnIndex() {
   return (
     <DocsLayout>
-      <article className="prose-lesson max-w-3xl">
+      <article className="prose-lesson max-w-4xl">
         <h1>Curriculum</h1>
         <p className="text-fg-muted">
           Lessons are written to be read in order. Each chapter builds vocabulary the next
