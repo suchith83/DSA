@@ -34,14 +34,14 @@ export function Landing() {
       <section className="relative">
         <div className="absolute inset-0 hero-dotted-bg pointer-events-none" />
         <div className="relative mx-auto max-w-3xl px-6 pt-20 pb-16 lg:pt-28 lg:pb-20">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-bg-subtle/60 px-3 py-1 text-xs text-fg-muted mb-8">
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-fg-subtle mb-8">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-            {orderedLessons.length} lessons across {chapters.length} chapter{chapters.length === 1 ? '' : 's'} · free, no signup
+            {orderedLessons.length} lessons · free, no signup
           </div>
           <h1 className="text-4xl lg:text-6xl font-bold leading-[1.05] tracking-tight">
             Learn DSA the way it
             <br />
-            <span className="hero-gradient-text">actually clicks.</span>
+            <span className="hero-accent-text">actually clicks.</span>
           </h1>
           <p className="mt-6 text-lg text-fg-muted leading-relaxed max-w-xl">
             A practical Data Structures and Algorithms course for working
@@ -160,7 +160,11 @@ export function Landing() {
       <footer className="border-t border-border-subtle">
         <div className="mx-auto max-w-6xl px-6 py-6 text-sm text-fg-subtle flex items-center justify-between flex-wrap gap-2">
           <span>Made for engineers who want to actually understand DSA, not memorize it.</span>
-          <span className="font-mono text-xs">algo.suchith.space</span>
+          <span className="font-mono text-xs flex items-center gap-3">
+            <span>algo.suchith.space</span>
+            <span className="text-fg-subtle/50">·</span>
+            <a href="https://suchith.space" className="hover:text-fg transition" target="_blank" rel="noreferrer">by Suchith</a>
+          </span>
         </div>
       </footer>
     </div>

@@ -18,11 +18,11 @@
     --color-fg: 31 35 40;
     --color-fg-muted: 87 96 106;
     --color-fg-subtle: 110 119 129;
-    --color-accent: 9 105 218;
-    --color-accent-muted: 31 122 234;
+    --color-accent: 181 72 58;
+    --color-accent-muted: 156 61 49;
     --color-border: 208 215 222;
     --color-border-subtle: 215 223 230;
-    --color-callout-info-border: 9 105 218;
+    --color-callout-info-border: 181 72 58;
     --color-callout-warn-border: 154 103 0;
     --color-callout-tip-border: 26 127 55;
 
@@ -36,11 +36,11 @@
     --color-fg: 201 209 217;
     --color-fg-muted: 139 148 158;
     --color-fg-subtle: 101 109 118;
-    --color-accent: 88 166 255;
-    --color-accent-muted: 56 139 253;
+    --color-accent: 212 106 92;
+    --color-accent-muted: 224 122 108;
     --color-border: 48 54 61;
     --color-border-subtle: 33 38 45;
-    --color-callout-info-border: 88 166 255;
+    --color-callout-info-border: 212 106 92;
     --color-callout-warn-border: 210 153 34;
     --color-callout-tip-border: 63 185 80;
 
@@ -154,29 +154,20 @@
   /* Shiki injects inline color styles per token; we let those win. */
 }
 
-/* Hero gradient text on landing */
-.hero-gradient-text {
-  background: linear-gradient(
-    135deg,
-    rgb(var(--color-accent)) 0%,
-    rgb(var(--color-accent-muted)) 50%,
-    rgb(168 85 247) 100%
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+/* Hero accent text — solid accent color on emphasis words */
+.hero-accent-text {
+  color: rgb(var(--color-accent));
 }
 
-/* Dotted background for hero */
+/* Grid background for hero */
 .hero-dotted-bg {
-  background-image: radial-gradient(
-    circle,
-    rgb(var(--color-fg-subtle) / 0.18) 1px,
-    transparent 1px
-  );
-  background-size: 22px 22px;
-  mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+  background-image:
+    linear-gradient(rgb(var(--color-border) / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--color-border) / 0.5) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, black 30%, transparent 100%);
+  opacity: 0.6;
 }
 
 /* Hide keyboard tips on touch-only devices */
